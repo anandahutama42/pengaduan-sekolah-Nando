@@ -29,10 +29,22 @@ export default function Login({ status }) {
         <div className="min-h-screen flex items-center justify-center bg-stone-200 font-sans text-stone-900 p-4 lg:p-8 relative overflow-hidden">
             <Head title="Log in" />
 
-            {/* Dekorasi Background */}
-            <div className="absolute inset-0 z-0 opacity-40" style={{ backgroundImage: 'radial-gradient(#d6d3d1 1px, transparent 1px)', backgroundSize: '20px 20px' }}></div>
+            {/* Background Video Layer */}
+            <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+                <video 
+                    autoPlay 
+                    loop 
+                    muted 
+                    playsInline 
+                    className="absolute min-w-full min-h-full w-auto h-auto top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 object-cover"
+                >
+                    <source src="/assets/background.mp4" type="video/mp4" />
+                </video>
+                {/* Overlay layer for better readability */}
+                <div className="absolute inset-0 bg-stone-900/40 backdrop-blur-[2px]"></div>
+            </div>
 
-            <div className="max-w-4xl w-full bg-[#faf9f6] rounded-3xl shadow-2xl overflow-hidden flex flex-col lg:flex-row relative z-10 border border-stone-200">
+            <div className="max-w-4xl w-full bg-white/60 backdrop-blur-2xl rounded-3xl shadow-2xl overflow-hidden flex flex-col lg:flex-row relative z-10 border border-white/30 backdrop-saturate-150">
 
                 {/* KOLOM KIRI: Video Vagabond */}
                 <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden bg-stone-900">
@@ -41,16 +53,12 @@ export default function Login({ status }) {
                         <h1 className="text-2xl font-bold text-stone-50 tracking-wide drop-shadow-lg">SuaraSiswa</h1>
                         <p className="text-sm text-stone-300 mt-1 font-medium drop-shadow-md">Sistem Aspirasi Sekolah Cerdas</p>
                     </div>
-                    {/* PENTING: Pastikan video MP4 Anda diletakkan di dalam folder:
-                        public/assets/vagabond.mp4
-                    */}
                     <video autoPlay loop muted playsInline className="absolute inset-0 w-full h-full object-cover z-0 opacity-90">
                         <source src="/assets/vagabond.mp4" type="video/mp4" />
                     </video>
                 </div>
 
-                {/* KOLOM KANAN: Form Login Inertia */}
-                <div className="w-full lg:w-1/2 p-8 sm:p-12 flex flex-col justify-center bg-[#faf9f6] z-20">
+                <div className="w-full lg:w-1/2 p-8 sm:p-12 flex flex-col justify-center z-20">
                     <div className="text-center lg:text-left mb-8">
                         <h2 className="text-3xl font-extrabold text-stone-900 tracking-tight">Selamat Datang</h2>
                         <p className="mt-2 text-sm text-stone-500">Silakan login menggunakan Email Anda</p>

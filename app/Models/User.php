@@ -29,4 +29,11 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+    /**
+     * Get the aspirations for the user.
+     */
+    public function aspirations(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Aspiration::class);
+    }
 }
